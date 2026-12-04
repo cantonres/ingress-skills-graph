@@ -74,7 +74,7 @@
     zh: {
       'brand.sub': '六边形技能图生成器',
       'tab.ingress': 'Ingress 数据', 'tab.custom': '自定义能力',
-      'field.paste': '粘贴 Agent 数据', 'hint.paste': '表头 + 数值两行，或逐行「字段 数值」',
+      'field.paste': '粘贴 Agent 数据', 'hint.paste': '从 Ingress app 档案页取得（复制或导出）· 表头 + 数值两行，或逐行「字段 数值」',
       'ph.paste': 'Time Span\tAgent Name\tAgent Faction\t...\nALL TIME\tXXXX\tResistance\t...',
       'btn.parse': '解析数据', 'btn.sample': '填入示例', 'btn.autopick': '自动挑突出项',
       'btn.export': '导出透明 PNG',
@@ -107,8 +107,12 @@
       'log.4': '方案按 Ingress / 自定义 / 纯样式分类保存',
       'log.5': '自定义能力名支持多行描述',
       'log.6': '加入明暗主题与手机端触控适配',
-      'footer.1': '支持 Ingress 数据与自定义能力，导出高清透明图',
-      'footer.2': '数据源：粘贴的 Agent 数据、自定义输入、<a href="https://agent-stats.com/global.php" target="_blank" rel="noopener">Agent-stats global 页</a>（全球分布）、<a href="https://agent-stats.com/faq" target="_blank" rel="noopener">Agent-stats FAQ</a>（勋章阈值）',
+      'top.related': '相关项目',
+      'rel.atlas.name': 'Mission Atlas', 'rel.atlas.desc': '供本地部署使用的拼图任务筛选、排序工具。',
+      'rel.gdpr.name': 'GDPR Data Visualizer', 'rel.gdpr.desc': '把自己的 Ingress 数据导出变成地图、热力图与仪表盘，全部本地解析。',
+      'rel.cards.name': '卡册 · Ingress Cards', 'rel.cards.desc': 'Ingress 纸质卡的电子化存档和展示。',
+      'footer.1': '导入你的特工数据，即可生成六轴能力圈。当然也可以自定义。支持导出高清图，可当 meme 用，也可往 Biocard 里放。',
+      'footer.2': '数据源：从 Ingress app 取得（复制或导出）的档案数据、自定义输入、<a href="https://agent-stats.com/global.php" target="_blank" rel="noopener">Agent-stats global 页</a>（全球分布）、<a href="https://agent-stats.com/faq" target="_blank" rel="noopener">Agent-stats FAQ</a>（勋章阈值）',
       'aria.faction': '阵营配色', 'aria.theme': '切换明暗主题', 'aria.config': '数据与配置',
       'aria.preview': '图表预览', 'aria.chart': '六边形技能图预览',
       'aria.baselineMode': '基准策略', 'aria.medalTier': '勋章等级',
@@ -156,7 +160,7 @@
     en: {
       'brand.sub': 'Hexagonal skills graph generator',
       'tab.ingress': 'Ingress Data', 'tab.custom': 'Custom Skills',
-      'field.paste': 'Paste Agent data', 'hint.paste': 'header + values on two lines, or "field value" per line',
+      'field.paste': 'Paste Agent data', 'hint.paste': 'Taken from your Ingress app profile (copied or exported) · header + values on two lines, or "field value" per line',
       'ph.paste': 'Time Span\tAgent Name\tAgent Faction\t...\nALL TIME\tXXXX\tResistance\t...',
       'btn.parse': 'Parse data', 'btn.sample': 'Use sample', 'btn.autopick': 'Pick top six',
       'btn.export': 'Export transparent PNG',
@@ -189,8 +193,12 @@
       'log.4': 'Presets grouped into Ingress / custom / style-only setups',
       'log.5': 'Custom skill names support multiple lines',
       'log.6': 'Added light/dark themes and mobile touch-target adjustments',
-      'footer.1': 'Ingress data or custom skills · high-res transparent export',
-      'footer.2': 'Source: pasted agent data, custom input, <a href="https://agent-stats.com/global.php" target="_blank" rel="noopener">Agent-stats global page</a> (global distributions), <a href="https://agent-stats.com/faq" target="_blank" rel="noopener">Agent-stats FAQ</a> (medal tiers)',
+      'top.related': 'Related projects',
+      'rel.atlas.name': 'Mission Atlas', 'rel.atlas.desc': 'A local-deployment tool for filtering and sorting puzzle missions.',
+      'rel.gdpr.name': 'GDPR Data Visualizer', 'rel.gdpr.desc': 'Turn your own Ingress data export into maps, heatmaps and dashboards — parsed locally.',
+      'rel.cards.name': 'Ingress Cards', 'rel.cards.desc': 'Archive and display physical Ingress cards digitally.',
+      'footer.1': 'Import your agent data to generate a six-axis skill ring — or define your own. Export high-resolution images for memes or your Biocard.',
+      'footer.2': 'Source: profile data taken from the Ingress app (copied or exported), custom input, <a href="https://agent-stats.com/global.php" target="_blank" rel="noopener">Agent-stats global page</a> (global distributions), <a href="https://agent-stats.com/faq" target="_blank" rel="noopener">Agent-stats FAQ</a> (medal tiers)',
       'aria.faction': 'Faction colours', 'aria.theme': 'Toggle light/dark theme', 'aria.config': 'Data and settings',
       'aria.preview': 'Chart preview', 'aria.chart': 'Hexagonal skills chart preview',
       'aria.baselineMode': 'Baseline mode', 'aria.medalTier': 'Medal tier',
@@ -447,10 +455,19 @@
     render();
   }
 
-  function setLang(lang) {
+  function setLang(lang, options) {
     state.lang = lang === 'en' ? 'en' : 'zh';
     try { localStorage.setItem('sg-lang', state.lang); } catch (e) { /* 隐私模式下忽略 */ }
+    if (!options || !options.fromHash) {
+      const next = state.lang === 'en' ? '#en' : '#zh';
+      try { history.replaceState(null, '', location.pathname + location.search + next); } catch (e) { /* 忽略 */ }
+    }
     applyLang();
+  }
+
+  function syncLangFromHash() {
+    const h = (location.hash || '').toLowerCase();
+    if (h === '#en' || h === '#zh') setLang(h.slice(1), { fromHash: true });
   }
 
   function updateBaselineNote() {
@@ -1069,7 +1086,7 @@
     }, 'image/png');
   }
 
-  const GITHUB_URL = '#'; // TODO: 填入本项目 GitHub 仓库地址
+  const GITHUB_URL = 'https://github.com/cantonres/ingress-skills-graph';
 
   function setAboutOpen(open) {
     els.aboutPopover.classList.toggle('hidden', !open);
@@ -1098,7 +1115,9 @@
   function init() {
     let saved = 'zh';
     try { saved = localStorage.getItem('sg-lang') || 'zh'; } catch (e) { /* 忽略 */ }
-    state.lang = saved === 'en' ? 'en' : 'zh';
+    const hashLang = (location.hash || '').toLowerCase();
+    state.lang = (hashLang === '#en' || hashLang === '#zh') ? hashLang.slice(1)
+      : (saved === 'en' ? 'en' : 'zh');
     state.customAxes = CUSTOM_DEFAULTS.map(d => ({ name: d[state.lang], value: d.value, base: d.base }));
 
     els.raw.value = SG.SAMPLE_DATA;
@@ -1147,6 +1166,7 @@
     $('faction-enlightened').addEventListener('click', () => { setFaction('enlightened'); markDirty('main'); });
     els.themeBtn.addEventListener('click', () => { setTheme(state.theme === 'dark' ? 'light' : 'dark'); markDirty('main'); });
     els.langBtn.addEventListener('click', () => setLang(state.lang === 'zh' ? 'en' : 'zh'));
+    window.addEventListener('hashchange', syncLangFromHash);
     els.presetName.addEventListener('input', () => markDirty('main'));
     els.stylePresetName.addEventListener('input', () => markDirty('style'));
 
@@ -1173,6 +1193,10 @@
 
     populatePresetSelect();
     applyLang();
+    const currentHash = (location.hash || '').toLowerCase();
+    if (currentHash !== '#en' && currentHash !== '#zh') {
+      try { history.replaceState(null, '', location.pathname + location.search + (state.lang === 'en' ? '#en' : '#zh')); } catch (e) { /* 忽略 */ }
+    }
     parseText(els.raw.value);
     initLogos();
   }

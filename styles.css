@@ -148,6 +148,33 @@ html[data-theme="light"] body {
 .about-gh { display: inline-flex; align-items: center; gap: 7px; margin-top: 6px; font-size: 12px; }
 .about-gh .gh-icon { width: 15px; height: 15px; }
 
+/* 相关项目：图标 + 名称 + 仓库 + 一句话 */
+.related-projects { list-style: none; margin: 0; padding: 0; }
+.related-projects li {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 8px 0; border-bottom: 1px solid var(--border-soft);
+}
+.related-projects li:last-child { border-bottom: 0; padding-bottom: 0; }
+.related-mark {
+  width: 30px; height: 30px; flex: none; position: relative; z-index: 0;
+  display: grid; place-items: center; background: transparent;
+  clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 7px, 100% calc(100% - 7px), calc(100% - 7px) 100%, 7px 100%, 0 calc(100% - 7px), 0 7px);
+}
+.related-mark::before {
+  content: ""; position: absolute; inset: 0; z-index: -2; background: var(--border);
+  clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 7px, 100% calc(100% - 7px), calc(100% - 7px) 100%, 7px 100%, 0 calc(100% - 7px), 0 7px);
+}
+.related-mark::after {
+  content: ""; position: absolute; inset: 1px; z-index: -1; background: var(--bg-soft);
+  clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px);
+}
+.related-mark img { width: 20px; height: 20px; object-fit: contain; display: block; }
+.related-body { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.related-body a { color: var(--accent); font-size: 12.5px; font-weight: 500; text-decoration: none; }
+.related-body a:hover { text-decoration: underline; }
+.related-url { font: 10px/1.4 var(--font-data); color: var(--text-faint); word-break: break-all; }
+.related-body p { margin: 2px 0 0; font-size: 11.5px; line-height: 1.55; color: var(--text-dim); }
+
 /* 特工状态条：数据等宽，阵营不靠颜色单独传达 */
 .agent-strip {
   display: flex; align-items: stretch; gap: 0; flex: 1; max-width: 600px;
