@@ -32,7 +32,7 @@
     pctShow: true, pctSize: 15, pctC: '#b71c1c', pctChipC: '#fdecea',
     pctFont: '"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif',
     logoType: 'ingress', logoSize: 87, logoAlpha: 1,
-    logoIngressC: '#dedede', logoResC: '#00aeef', logoEnlC: '#22c55e'
+    logoIngressC: '#424242', logoResC: '#00aeef', logoEnlC: '#22c55e'
   };
 
   const FONT_OPTIONS = [
