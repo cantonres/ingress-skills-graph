@@ -16,23 +16,23 @@
 
   /* 全部图表样式默认值；控件修改后实时写入 state.style，预览与导出共用。 */
   const DEFAULT_STYLE = {
-    bgMode: 'paper', bgColor: '#ffffff',
-    baseW: 2.4, baseC: '#5b6b85',
-    dataW: 4, dataC: '#00aeef', dataFollow: true,
-    dataFillC: '#00aeef', dataFillFollow: true, fillAlpha: 0.30,
-    spokeShow: true, spokeW: 1.4, spokeC: '#8a94a6',
-    vertexR: 8, vertexC: '#00aeef', vertexFollow: true, vertexSW: 2.5, vertexSC: '#ffffff',
-    labelFont: '"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif', labelSize: 27, labelC: '#101a2a', labelDist: 81,
-    titleFont: '"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif', titleSize: 36, titleC: '#101a2a',
+    bgMode: 'dark', bgColor: '#ffffff',
+    baseW: 4, baseC: '#dedede',
+    dataW: 10, dataC: '#00aeef', dataFollow: true,
+    dataFillC: '#00aeef', dataFillFollow: true, fillAlpha: 0.333,
+    spokeShow: true, spokeW: 4, spokeC: '#dedede',
+    vertexR: 11, vertexC: '#00aeef', vertexFollow: true, vertexSW: 4.5, vertexSC: '#ffffff',
+    labelFont: 'Impact,sans-serif', labelSize: 35, labelC: '#dedede', labelDist: 70,
+    titleFont: '"Courier New",monospace', titleSize: 45, titleC: '#ffffff',
     ringShow: false, ringW: 1, ringC: '#8a94a6',
     ringLabelShow: false, ringLabelSize: 12, ringLabelC: '#5b6b85',
     ringLabelFont: '"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif',
     valueShow: false, valueSize: 18, valueC: '#556174',
     valueFont: '"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif',
-    pctShow: false, pctSize: 15, pctC: '#b71c1c', pctChipC: '#fdecea',
+    pctShow: true, pctSize: 15, pctC: '#b71c1c', pctChipC: '#fdecea',
     pctFont: '"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif',
-    logoType: 'none', logoSize: 60, logoAlpha: 0.12,
-    logoIngressC: '#00aeef', logoResC: '#00aeef', logoEnlC: '#22c55e'
+    logoType: 'ingress', logoSize: 87, logoAlpha: 1,
+    logoIngressC: '#dedede', logoResC: '#00aeef', logoEnlC: '#22c55e'
   };
 
   const FONT_OPTIONS = [
@@ -344,7 +344,7 @@
     S.dataW = styleNum('st-dataW', 4); S.dataC = $('st-dataC').value;
     S.dataFollow = $('st-dataFollow').checked;
     S.dataFillC = $('st-dataFillC').value; S.dataFillFollow = $('st-fillFollow').checked;
-    S.fillAlpha = styleNum('st-fillAlpha', 30) / 100;
+    S.fillAlpha = styleNum('st-fillAlpha', 33.3) / 100;
     S.spokeShow = $('st-spokeShow').checked;
     S.spokeW = styleNum('st-spokeW', 1.4); S.spokeC = $('st-spokeC').value;
     S.vertexR = styleNum('st-vertexR', 8);
@@ -369,7 +369,7 @@
     S.pctFont = $('st-pctFont').value || DEFAULT_STYLE.pctFont;
     S.logoType = $('st-logoType').value;
     S.logoSize = styleNum('st-logoSize', 60);
-    S.logoAlpha = styleNum('st-logoAlpha', 12) / 100;
+    S.logoAlpha = styleNum('st-logoAlpha', 100) / 100;
     S[logoColorKey(S.logoType)] = $('st-logoColor').value;
     els.canvasWrap.classList.toggle('is-transparent', S.bgMode === 'transparent');
     if (els.previewSub) {
@@ -941,7 +941,7 @@
       const el = $(STYLE_CONTROLS[k]);
       if (!el) return;
       if (el.type === 'checkbox') el.checked = !!state.style[k];
-      else if (k === 'fillAlpha') el.value = String(Math.round(state.style.fillAlpha * 100));
+      else if (k === 'fillAlpha') el.value = String(state.style.fillAlpha * 100);
       else if (k === 'logoAlpha') el.value = String(Math.round(state.style.logoAlpha * 100));
       else el.value = String(state.style[k]);
     });
@@ -1173,7 +1173,9 @@
       sel.innerHTML = FONT_OPTIONS.map(o =>
         '<option value="' + o[0].replace(/"/g, '&quot;') + '">' + o[1] + '</option>'
       ).join('');
-      sel.value = DEFAULT_STYLE.labelFont;
+      const key = sel.id === 'st-ringLabelFont' ? 'ringLabelFont'
+        : (sel.id === 'st-valueFont' ? 'valueFont' : 'pctFont');
+      sel.value = DEFAULT_STYLE[key];
     });
 
     syncLogoColorInput();

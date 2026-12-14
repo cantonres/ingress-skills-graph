@@ -244,9 +244,9 @@
               <label data-i18n="style.bgMode">预设</label>
               <select id="st-bgMode">
                 <option value="transparent" data-i18n="style.bg.transparent">透明</option>
-                <option value="paper" selected data-i18n="style.bg.paper">白纸</option>
+                <option value="paper" data-i18n="style.bg.paper">白纸</option>
                 <option value="light" data-i18n="style.bg.light">浅灰</option>
-                <option value="dark" data-i18n="style.bg.dark">深灰</option>
+                <option value="dark" selected data-i18n="style.bg.dark">深灰</option>
                 <option value="custom" data-i18n="style.bg.custom">自定义</option>
               </select>
               <input type="color" id="st-bgColor" value="#ffffff" title="自定义背景色">
@@ -258,24 +258,24 @@
             <div class="style-row">
               <label data-i18n="style.logoType">图案</label>
               <select id="st-logoType">
-                <option value="none" data-i18n="style.logo.none" selected>不画</option>
-                <option value="ingress">Ingress</option>
+                <option value="none" data-i18n="style.logo.none">不画</option>
+                <option value="ingress" selected>Ingress</option>
                 <option value="enl">Enlightened</option>
                 <option value="res">Resistance</option>
               </select>
             </div>
             <div class="style-row">
               <label data-i18n="style.logoSize">大小</label>
-              <input type="number" id="st-logoSize" min="10" max="500" step="1" value="60">
+              <input type="number" id="st-logoSize" min="10" max="500" step="1" value="87">
               <span class="style-hint">% of baseline</span>
             </div>
             <div class="style-row">
               <label data-i18n="style.logoAlpha">透明度</label>
-              <input type="range" id="st-logoAlpha" min="0" max="50" value="12">
+              <input type="range" id="st-logoAlpha" min="0" max="100" value="100">
             </div>
             <div class="style-row">
               <label data-i18n="style.logoColors">当前徽标色</label>
-              <input type="color" id="st-logoColor" value="#00aeef" title="当前徽标色">
+              <input type="color" id="st-logoColor" value="#dedede" title="当前徽标色">
             </div>
           </div>
 
@@ -283,26 +283,26 @@
             <h3 data-i18n="style.lines">线条</h3>
             <div class="style-row">
               <label data-i18n="style.base">基线</label>
-              <input type="number" id="st-baseW" min="0" max="12" step="0.5" value="2.4">
-              <input type="color" id="st-baseC" value="#5b6b85">
+              <input type="number" id="st-baseW" min="0" max="12" step="0.5" value="4">
+              <input type="color" id="st-baseC" value="#dedede">
             </div>
             <div class="style-row">
               <label data-i18n="style.dataLine">数据边</label>
-              <input type="number" id="st-dataW" min="0" max="12" step="0.5" value="4">
+              <input type="number" id="st-dataW" min="0" max="12" step="0.5" value="10">
               <input type="color" id="st-dataC" value="#00aeef">
               <label class="inline-cb"><input type="checkbox" id="st-dataFollow" checked><span data-i18n="style.follow">跟随阵营</span></label>
             </div>
             <div class="style-row">
               <label data-i18n="style.dataFill">填充</label>
               <input type="color" id="st-dataFillC" value="#00aeef">
-              <input type="range" id="st-fillAlpha" min="0" max="100" value="30">
+              <input type="range" id="st-fillAlpha" min="0" max="100" step="0.1" value="33.3">
               <label class="inline-cb"><input type="checkbox" id="st-fillFollow" checked><span data-i18n="style.follow">跟随阵营</span></label>
             </div>
             <div class="style-row">
               <label data-i18n="style.spokes">轴线</label>
               <label class="inline-cb"><input type="checkbox" id="st-spokeShow" checked><span data-i18n="style.show">画</span></label>
-              <input type="number" id="st-spokeW" min="0" max="8" step="0.2" value="1.4">
-              <input type="color" id="st-spokeC" value="#8a94a6">
+              <input type="number" id="st-spokeW" min="0" max="8" step="0.2" value="4">
+              <input type="color" id="st-spokeC" value="#dedede">
             </div>
             <div class="style-row">
               <label data-i18n="style.rings">同心环</label>
@@ -326,7 +326,7 @@
             <h3 data-i18n="style.vertex">顶点圆点</h3>
             <div class="style-row">
               <label data-i18n="style.radius">半径</label>
-              <input type="number" id="st-vertexR" min="0" max="30" step="1" value="8">
+              <input type="number" id="st-vertexR" min="0" max="30" step="1" value="11">
               <span class="style-hint" data-i18n="style.radiusHint">0 = 不画</span>
             </div>
             <div class="style-row">
@@ -336,7 +336,7 @@
             </div>
             <div class="style-row">
               <label data-i18n="style.vertexStroke">描边</label>
-              <input type="number" id="st-vertexSW" min="0" max="8" step="0.5" value="2.5">
+              <input type="number" id="st-vertexSW" min="0" max="8" step="0.5" value="4.5">
               <input type="color" id="st-vertexSC" value="#ffffff">
             </div>
           </div>
@@ -346,7 +346,7 @@
             <div class="style-row wide">
               <label data-i18n="style.labelFont">轴名字体</label>
               <select id="st-labelFont">
-                <option value='"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif' selected>系统默认 (Segoe UI / 微软雅黑)</option>
+                <option value='"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif'>系统默认 (Segoe UI / 微软雅黑)</option>
                 <option value="Arial,sans-serif">Arial</option>
                 <option value="Verdana,sans-serif">Verdana</option>
                 <option value="Georgia,serif">Georgia</option>
@@ -357,27 +357,27 @@
                 <option value="SimSun,serif">宋体</option>
                 <option value="SimHei,sans-serif">黑体</option>
                 <option value="KaiTi,serif">楷体</option>
-                <option value="Impact,sans-serif">Impact</option>
+                <option value="Impact,sans-serif" selected>Impact</option>
               </select>
             </div>
             <div class="style-row">
               <label data-i18n="style.labelSize">轴名字号</label>
-              <input type="number" id="st-labelSize" min="8" max="64" step="1" value="27">
-              <input type="color" id="st-labelC" value="#101a2a">
+              <input type="number" id="st-labelSize" min="8" max="64" step="1" value="35">
+              <input type="color" id="st-labelC" value="#dedede">
             </div>
             <div class="style-row">
               <label data-i18n="style.labelDist">距六边形</label>
-              <input type="number" id="st-labelDist" min="0" max="240" step="1" value="81">
+              <input type="number" id="st-labelDist" min="0" max="240" step="1" value="70">
             </div>
             <div class="style-row wide">
               <label data-i18n="style.titleFont">标题字体</label>
               <select id="st-titleFont">
-                <option value='"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif' selected>系统默认 (Segoe UI / 微软雅黑)</option>
+                <option value='"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif'>系统默认 (Segoe UI / 微软雅黑)</option>
                 <option value="Arial,sans-serif">Arial</option>
                 <option value="Verdana,sans-serif">Verdana</option>
                 <option value="Georgia,serif">Georgia</option>
                 <option value='"Times New Roman",serif'>Times New Roman</option>
-                <option value='"Courier New",monospace'>Courier New</option>
+                <option value='"Courier New",monospace' selected>Courier New</option>
                 <option value="Consolas,monospace">Consolas</option>
                 <option value='"Microsoft YaHei",sans-serif'>微软雅黑</option>
                 <option value="SimSun,serif">宋体</option>
@@ -388,8 +388,8 @@
             </div>
             <div class="style-row">
               <label data-i18n="style.titleSize">标题字号</label>
-              <input type="number" id="st-titleSize" min="8" max="80" step="1" value="36">
-              <input type="color" id="st-titleC" value="#101a2a">
+              <input type="number" id="st-titleSize" min="8" max="80" step="1" value="45">
+              <input type="color" id="st-titleC" value="#ffffff">
             </div>
             <div class="style-row">
               <label data-i18n="style.vertexValue">顶点数值</label>
@@ -403,7 +403,7 @@
             </div>
             <div class="style-row">
               <label data-i18n="style.vertexPct">顶点百分比</label>
-              <label class="inline-cb"><input type="checkbox" id="st-pctShow"><span data-i18n="style.show">写</span></label>
+              <label class="inline-cb"><input type="checkbox" id="st-pctShow" checked><span data-i18n="style.show">写</span></label>
               <input type="number" id="st-pctSize" min="8" max="40" step="1" value="15">
               <input type="color" id="st-pctC" value="#b71c1c">
             </div>
